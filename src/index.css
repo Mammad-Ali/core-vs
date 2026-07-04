@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── CORE//VS design tokens ─────────────────────────────── */
+  --color-void: #0b0f19;
+  --color-abyss: #070a12;
+  --color-panel: #0e1424;
+  --color-cyber: #a855f7; /* cyber purple  */
+  --color-volt: #38bdf8; /* electric blue */
+  --color-ice: #22d3ee; /* cyan edge     */
+  --color-ember: #34d399; /* winner green  */
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-gradient-x: gradient-x 6s ease infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-drift-slow: drift 26s ease-in-out infinite reverse;
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-dot: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(48px, -36px) scale(1.1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  /* Keep scroll targets clear of the fixed glass header */
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-slate-200);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-cyber) 40%, transparent);
+  color: #fff;
+}
+
+/* ── Glass panel ────────────────────────────────────────── */
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(148, 163, 184, 0.055),
+    rgba(148, 163, 184, 0.02)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Near-opaque variant for floating overlays (dropdowns) so page
+   content never bleeds through the blur. */
+.glass-heavy {
+  background: linear-gradient(
+    160deg,
+    rgba(17, 24, 39, 0.97),
+    rgba(11, 15, 25, 0.98)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ── Cursor-reactive spotlight (per panel) ──────────────── */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    340px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(56, 189, 248, 0.09),
+    rgba(168, 85, 247, 0.05) 40%,
+    transparent 66%
+  );
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ── Backdrop grid ──────────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(
+    ellipse 90% 65% at 50% 0%,
+    black 25%,
+    transparent 78%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 65% at 50% 0%,
+    black 25%,
+    transparent 78%
+  );
+}
+
+/* ── Slim neon scrollbars (matrix overflow) ─────────────── */
+.neo-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.neo-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.neo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.neo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+.neo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* ── Motion safety ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
