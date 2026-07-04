@@ -7,7 +7,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white&labelColor=0b0f19)
 ![License](https://img.shields.io/badge/status-portfolio_project-a855f7?labelColor=0b0f19)
 
-**🔗 Live demo:** _coming soon_ <!-- Replace with your deployment URL, e.g. https://core-vs.vercel.app -->
+**🔗 Live demo:** [mammad-ali.github.io/core-vs](https://mammad-ali.github.io/core-vs/)
 
 ---
 
